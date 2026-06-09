@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Magic of Compound Interest</title>
+<style>
+  :root{
+    --bg:#0f1226;
+    --bg2:#161a3a;
+    --card:#1c2150;
+    --card2:#232a63;
+    --ink:#eef1ff;
+    --muted:#a8b0d8;
+    --accent:#5ee6a8;
+    --accent2:#7aa2ff;
+    --accent3:#ffb86b;
+    --danger:#ff6b88;
+    --line:#2c3470;
+    --shadow:0 18px 50px rgba(0,0,0,.45);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 700px at 80% -10%, rgba(122,162,255,.18), transparent 60%),
+      radial-gradient(900px 600px at -10% 20%, rgba(94,230,168,.14), transparent 55%),
+      var(--bg);
+    line-height:1.6;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+
+  /* Hero */
+  header.hero{
+    text-align:center;
+    padding:70px 20px 50px;
+  }
+  .badge{
+    display:inline-block;
+    font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);
+    border:1px solid var(--line);
+    background:rgba(94,230,168,.08);
+    padding:6px 14px;border-radius:999px;margin-bottom:18px;
+  }
+  h1{
+    font-size:clamp(2.1rem,5vw,3.6rem);
+    margin:.1em 0 .2em;
+    line-height:1.1;
+    background:linear-gradient(120deg,var(--accent),var(--accent2) 60%,var(--accent3));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{color:var(--muted);max-width:620px;margin:0 auto;font-size:1.1rem}
+
+  section{margin-top:40px}
+  h2{font-size:1.6rem;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+  h2 .dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+  .lead{color:var(--muted);margin-top:0;max-width:760px}
+
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--bg2));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:26px;
+  }
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+
+  /* Concept cards */
+  .concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:760px){.concepts{grid-template-columns:1fr}}
+  .concept{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;
+  }
+  .concept .ico{font-size:1.8rem}
+  .concept h3{margin:.4em 0 .2em;font-size:1.1rem}
+  .concept p{margin:0;color:var(--muted);font-size:.95rem}
+
+  .formula{
+    text-align:center;
+    font-size:clamp(1.2rem,3.2vw,1.8rem);
+    background:var(--card2);
+    border:1px dashed var(--accent2);
+    border-radius:14px;padding:22px;margin:18px 0;
+    font-family:"Cambria Math","Georgia",serif;
+  }
+  .formula small{display:block;color:var(--muted);font-size:.85rem;margin-top:10px;font-family:inherit}
+  .legend-eq{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;color:var(--muted);font-size:.92rem}
+  .legend-eq b{color:var(--ink)}
+
+  /* Calculator */
+  .calc{display:grid;grid-template-columns:340px 1fr;gap:22px}
+  @media(max-width:880px){.calc{grid-template-columns:1fr}}
+  .controls .ctrl{margin-bottom:18px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:8px}
+  .ctrl label .val{color:var(--accent);font-weight:700}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:7px;border-radius:6px;
+    background:linear-gradient(90deg,var(--accent2),var(--accent));outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;
+    background:#fff;border:3px solid var(--accent2);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--accent2);cursor:pointer;
+  }
+  select{
+    width:100%;padding:10px;border-radius:10px;background:var(--card2);color:var(--ink);
+    border:1px solid var(--line);font-size:.95rem;
+  }
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+  @media(max-width:520px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat .k{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .stat .v{font-size:1.5rem;font-weight:800;margin-top:2px}
+  .stat.final .v{color:var(--accent)}
+  .stat.interest .v{color:var(--accent3)}
+  .stat.contrib .v{color:var(--accent2)}
+
+  .viewbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .viewbar button{
+    background:var(--card2);color:var(--muted);border:1px solid var(--line);
+    padding:8px 14px;border-radius:999px;cursor:pointer;font-size:.88rem;transition:.15s;
+  }
+  .viewbar button:hover{color:var(--ink)}
+  .viewbar button.active{background:var(--accent2);color:#0a0e25;border-color:var(--accent2);font-weight:700}
+  .chartwrap{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}
+  canvas{width:100%;height:auto;display:block}
+  .chart-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:.85rem;color:var(--muted)}
+  .chart-legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+  /* Quiz */
+  .quiz .q{margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .quiz .q:last-of-type{border-bottom:none}
+  .quiz .qtext{font-weight:700;margin-bottom:10px}
+  .quiz .qnum{color:var(--accent2)}
+  .opt{
+    display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:10px;
+    background:var(--card2);border:1px solid var(--line);color:var(--ink);cursor:pointer;font-size:.95rem;transition:.15s;
+  }
+  .opt:hover{border-color:var(--accent2)}
+  .opt.correct{background:rgba(94,230,168,.18);border-color:var(--accent)}
+  .opt.wrong{background:rgba(255,107,136,.16);border-color:var(--danger)}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:8px;font-size:.9rem;color:var(--muted);display:none}
+  .explain.show{display:block}
+  .quiz-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:8px}
+  .btn{
+    background:linear-gradient(120deg,var(--accent),var(--accent2));color:#0a0e25;font-weight:800;
+    border:none;padding:12px 22px;border-radius:12px;cursor:pointer;font-size:1rem;
+  }
+  .btn:hover{filter:brightness(1.08)}
+  .score{font-weight:800;font-size:1.1rem}
+
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:50px}
+  a{color:var(--accent2)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="badge">Personal Finance · Interactive</div>
+  <h1>The Magic of Compound Interest</h1>
+  <p class="sub">Money that earns money — and then <em>that</em> money earns money too. Explore how small amounts grow into fortunes over time.</p>
+</header>
+
+<div class="wrap">
+
+  <!-- WHAT IS IT -->
+  <section>
+    <h2><span class="dot"></span>What is compound interest?</h2>
+    <p class="lead">Simple interest pays you only on your original deposit. <b>Compound</b> interest pays you on your deposit <em>and</em> on all the interest you've already earned. Each period, your earnings get rolled back in — so your money grows faster and faster, like a snowball rolling downhill.</p>
+    <div class="concepts">
+      <div class="concept">
+        <div class="ico">🌱</div>
+        <h3>Principal</h3>
+        <p>The starting amount you invest or save. This is the seed.</p>
+      </div>
+      <div class="concept">
+        <div class="ico">📈</div>
+        <h3>Interest Rate</h3>
+        <p>The percentage your money earns each year — the growth engine.</p>
+      </div>
+      <div class="concept">
+        <div class="ico">⏳</div>
+        <h3>Time</h3>
+        <p>The secret ingredient. The longer you wait, the more dramatic the growth.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULA -->
+  <section>
+    <div class="card">
+      <h2><span class="dot"></span>The formula</h2>
+      <div class="formula">
+        A = P · (1 + r ⁄ n)<sup>n·t</sup>
+        <small>(plus regular contributions, if any)</small>
+      </div>
+      <div class="legend-eq">
+        <span><b>A</b> = final amount</span>
+        <span><b>P</b> = principal (starting money)</span>
+        <span><b>r</b> = annual interest rate</span>
+        <span><b>n</b> = compounds per year</span>
+        <span><b>t</b> = years</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section>
+    <h2><span class="dot"></span>Play with the numbers</h2>
+    <p class="lead">Drag the sliders and watch your future wealth change in real time. Then switch the chart view to see the story from different angles.</p>
+    <div class="card calc">
+      <div class="controls">
+        <div class="ctrl">
+          <label>Starting amount (principal) <span class="val" id="vPrincipal">$1,000</span></label>
+          <input type="range" id="principal" min="0" max="100000" step="500" value="1000">
+        </div>
+        <div class="ctrl">
+          <label>Monthly contribution <span class="val" id="vMonthly">$200</span></label>
+          <input type="range" id="monthly" min="0" max="3000" step="25" value="200">
+        </div>
+        <div class="ctrl">
+          <label>Annual interest rate <span class="val" id="vRate">7%</span></label>
+          <input type="range" id="rate" min="0" max="20" step="0.1" value="7">
+        </div>
+        <div class="ctrl">
+          <label>Years <span class="val" id="vYears">30</span></label>
+          <input type="range" id="years" min="1" max="50" step="1" value="30">
+        </div>
+        <div class="ctrl">
+          <label>Compounding frequency</label>
+          <select id="freq">
+            <option value="1">Annually</option>
+            <option value="2">Semi-annually</option>
+            <option value="4">Quarterly</option>
+            <option value="12" selected>Monthly</option>
+            <option value="365">Daily</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results">
+        <div class="stats">
+          <div class="stat final">
+            <div class="k">Final balance</div>
+            <div class="v" id="oFinal">$0</div>
+          </div>
+          <div class="stat contrib">
+            <div class="k">You put in</div>
+            <div class="v" id="oContrib">$0</div>
+          </div>
+          <div class="stat interest">
+            <div class="k">Interest earned</div>
+            <div class="v" id="oInterest">$0</div>
+          </div>
+        </div>
+
+        <div class="viewbar" id="viewbar">
+          <button data-view="growth" class="active">Growth curve</button>
+          <button data-view="breakdown">Contributions vs Interest</button>
+          <button data-view="compare">Simple vs Compound</button>
+          <button data-view="yearly">Interest per year</button>
+        </div>
+
+        <div class="chartwrap">
+          <canvas id="chart" width="640" height="360"></canvas>
+          <div class="chart-legend" id="legend"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHT -->
+  <section>
+    <div class="grid2">
+      <div class="concept">
+        <div class="ico">⚡</div>
+        <h3>Start early</h3>
+        <p>Because of compounding, a dollar invested at 25 is worth far more than a dollar invested at 45. Time does the heavy lifting — try dragging the "Years" slider to feel it.</p>
+      </div>
+      <div class="concept">
+        <div class="ico">🔁</div>
+        <h3>Frequency matters (a little)</h3>
+        <p>Daily compounding beats annual compounding — but only slightly. Time and rate matter far more than how often interest is added.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section>
+    <h2><span class="dot"></span>Test yourself</h2>
+    <p class="lead">Five quick questions. Pick an answer to see if you're right and why.</p>
+    <div class="card quiz" id="quiz"></div>
+  </section>
+
+  <footer>
+    Built as an interactive lesson on compound interest. Figures are illustrative — not financial advice. 💸
+  </footer>
+</div>
+
+<script>
+/* ============ Number formatting ============ */
+const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+const fmtShort = n => {
+  const a = Math.abs(n);
+  if (a >= 1e6) return "$" + (n/1e6).toFixed(1).replace(/\.0$/,'') + "M";
+  if (a >= 1e3) return "$" + (n/1e3).toFixed(1).replace(/\.0$/,'') + "k";
+  return "$" + Math.round(n);
+};
+
+/* ============ Inputs ============ */
+const els = {
+  principal: document.getElementById("principal"),
+  monthly:   document.getElementById("monthly"),
+  rate:      document.getElementById("rate"),
+  years:     document.getElementById("years"),
+  freq:      document.getElementById("freq"),
+};
+const labels = {
+  principal: document.getElementById("vPrincipal"),
+  monthly:   document.getElementById("vMonthly"),
+  rate:      document.getElementById("vRate"),
+  years:     document.getElementById("vYears"),
+};
+
+/* ============ Core math ============
+   Returns per-year series for: compound balance, total contributed,
+   and a simple-interest comparison (no reinvested interest). */
+function compute(){
+  const P = +els.principal.value;
+  const PMT_monthly = +els.monthly.value;
+  const r = +els.rate.value / 100;
+  const years = +els.years.value;
+  const n = +els.freq.value;
+
+  const periodsPerYear = n;
+  const ratePerPeriod = r / n;
+  // contribution is monthly; convert to per-compounding-period
+  const contribPerPeriod = PMT_monthly * 12 / n;
+
+  const series = []; // {year, balance, contributed, simple}
+  let balance = P;
+  let contributed = P;
+
+  series.push({year:0, balance:P, contributed:P, simple:P});
+
+  for (let y = 1; y <= years; y++){
+    for (let p = 0; p < periodsPerYear; p++){
+      balance += balance * ratePerPeriod;   // compound the existing balance
+      balance += contribPerPeriod;          // add new contribution
+      contributed += contribPerPeriod;
+    }
+    series.push({
+      year: y,
+      balance: balance,
+      contributed: contributed,
+      simple: 0 // filled in the loop below
+    });
+  }
+
+  // Compute simple-interest series cleanly:
+  // principal earns r*t; each year's contributions earn simple interest for remaining years.
+  for (let i=0;i<series.length;i++){
+    const y = series[i].year;
+    let simple = P * (1 + r*y);
+    // contributions added at end of each year 1..y, each earns simple interest for (y - k) years
+    for (let k=1;k<=y;k++){
+      simple += (PMT_monthly*12) * (1 + r*(y-k));
+    }
+    series[i].simple = simple;
+  }
+
+  return {series, P, years, finalBalance: balance, totalContributed: contributed};
+}
+
+/* ============ Chart drawing (vanilla canvas) ============ */
+const canvas = document.getElementById("chart");
+const ctx = canvas.getContext("2d");
+const legendEl = document.getElementById("legend");
+let currentView = "growth";
+
+const COLORS = {
+  compound:"#5ee6a8",
+  contrib:"#7aa2ff",
+  interest:"#ffb86b",
+  simple:"#ff6b88",
+  grid:"#2c3470",
+  text:"#a8b0d8"
+};
+
+function setupCanvas(){
+  // Handle high-DPI + responsive width
+  const cssW = canvas.clientWidth || 640;
+  const cssH = 360;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = cssW * dpr;
+  canvas.height = cssH * dpr;
+  canvas.style.height = cssH + "px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {w:cssW, h:cssH};
+}
+
+function legend(items){
+  legendEl.innerHTML = items.map(it =>
+    `<span><i class="sw" style="background:${it.c}"></i>${it.t}</span>`).join("");
+}
+
+function drawAxes(w,h,pad,maxY,xLabels){
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle = COLORS.grid;
+  ctx.fillStyle = COLORS.text;
+  ctx.lineWidth = 1;
+  ctx.font = "11px Segoe UI, sans-serif";
+  // horizontal grid + y labels
+  const rows = 5;
+  for (let i=0;i<=rows;i++){
+    const y = pad.t + (h - pad.t - pad.b) * (i/rows);
+    ctx.beginPath();
+    ctx.moveTo(pad.l, y);
+    ctx.lineTo(w - pad.r, y);
+    ctx.globalAlpha = .5;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    const val = maxY * (1 - i/rows);
+    ctx.textAlign = "right";
+    ctx.fillText(fmtShort(val), pad.l - 8, y + 4);
+  }
+  // x labels
+  ctx.textAlign = "center";
+  const plotW = w - pad.l - pad.r;
+  xLabels.forEach((lab,i)=>{
+    const x = pad.l + plotW * (i/(xLabels.length-1));
+    ctx.fillText(lab, x, h - pad.b + 18);
+  });
+}
+
+function xPos(i,len,w,pad){ return pad.l + (w-pad.l-pad.r) * (i/(len-1)); }
+function yPos(v,maxY,h,pad){ return pad.t + (h-pad.t-pad.b) * (1 - v/maxY); }
+
+function drawLine(data, color, w, h, pad, maxY, fill){
+  ctx.beginPath();
+  data.forEach((v,i)=>{
+    const x = xPos(i,data.length,w,pad), y = yPos(v,maxY,h,pad);
+    i? ctx.lineTo(x,y) : ctx.moveTo(x,y);
+  });
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = color;
+  ctx.stroke();
+  if (fill){
+    ctx.lineTo(xPos(data.length-1,data.length,w,pad), yPos(0,maxY,h,pad));
+    ctx.lineTo(xPos(0,data.length,w,pad), yPos(0,maxY,h,pad));
+    ctx.closePath();
+    const g = ctx.createLinearGradient(0,pad.t,0,h-pad.b);
+    g.addColorStop(0, color+"55");
+    g.addColorStop(1, color+"08");
+    ctx.fillStyle = g;
+    ctx.fill();
+  }
+}
+
+function maxOf(arr){ return Math.max(...arr); }
+
+function render(){
+  // update labels
+  labels.principal.textContent = fmt(+els.principal.value);
+  labels.monthly.textContent   = fmt(+els.monthly.value);
+  labels.rate.textContent      = (+els.rate.value).toFixed(1).replace(/\.0$/,'') + "%";
+  labels.years.textContent     = els.years.value;
+
+  const {series, finalBalance, totalContributed} = compute();
+  const interestEarned = finalBalance - totalContributed;
+
+  document.getElementById("oFinal").textContent    = fmt(finalBalance);
+  document.getElementById("oContrib").textContent  = fmt(totalContributed);
+  document.getElementById("oInterest").textContent = fmt(interestEarned);
+
+  const {w,h} = setupCanvas();
+  const pad = {l:60,r:18,t:18,b:34};
+  const xLabelsAll = series.map(s=>s.year);
+  // thin x labels to ~8
+  const step = Math.max(1, Math.round(series.length/8));
+  const xLabels = series.filter((_,i)=> i%step===0 || i===series.length-1).map(s=> s.year + "y");
+
+  if (currentView === "growth"){
+    const bal = series.map(s=>s.balance);
+    const con = series.map(s=>s.contributed);
+    const maxY = maxOf(bal) * 1.08 || 1;
+    drawAxes(w,h,pad,maxY,xLabels);
+    drawLine(con, COLORS.contrib, w,h,pad,maxY,false);
+    drawLine(bal, COLORS.compound, w,h,pad,maxY,true);
+    legend([{c:COLORS.compound,t:"Total balance"},{c:COLORS.contrib,t:"Money you contributed"}]);
+  }
+
+  else if (currentView === "breakdown"){
+    // stacked bars: contributions (bottom) + interest (top) per sampled year
+    const idxs = series.map((_,i)=>i).filter(i=> i%step===0 || i===series.length-1);
+    const maxY = maxOf(idxs.map(i=>series[i].balance)) * 1.08 || 1;
+    drawAxes(w,h,pad,maxY, idxs.map(i=> series[i].year+"y"));
+    const plotW = w-pad.l-pad.r;
+    const bw = Math.min(40, plotW/idxs.length * 0.6);
+    idxs.forEach((idx,k)=>{
+      const s = series[idx];
+      const x = pad.l + plotW*(k/(idxs.length-1)) - bw/2;
+      const contribH = (h-pad.t-pad.b) * (s.contributed/maxY);
+      const interest = s.balance - s.contributed;
+      const interestH = (h-pad.t-pad.b) * (interest/maxY);
+      // contributions
+      ctx.fillStyle = COLORS.contrib;
+      ctx.fillRect(x, (h-pad.b)-contribH, bw, contribH);
+      // interest stacked on top
+      ctx.fillStyle = COLORS.interest;
+      ctx.fillRect(x, (h-pad.b)-contribH-interestH, bw, interestH);
+    });
+    legend([{c:COLORS.contrib,t:"Contributions"},{c:COLORS.interest,t:"Interest earned"}]);
+  }
+
+  else if (currentView === "compare"){
+    const bal = series.map(s=>s.balance);
+    const sim = series.map(s=>s.simple);
+    const maxY = maxOf(bal) * 1.08 || 1;
+    drawAxes(w,h,pad,maxY,xLabels);
+    drawLine(sim, COLORS.simple, w,h,pad,maxY,false);
+    drawLine(bal, COLORS.compound, w,h,pad,maxY,true);
+    legend([{c:COLORS.compound,t:"Compound interest"},{c:COLORS.simple,t:"Simple interest"}]);
+  }
+
+  else if (currentView === "yearly"){
+    // interest earned in each individual year (bars)
+    const yearly = [];
+    for (let i=1;i<series.length;i++){
+      const grew = series[i].balance - series[i-1].balance;
+      const added = series[i].contributed - series[i-1].contributed;
+      yearly.push(Math.max(0, grew - added)); // interest portion only
+    }
+    const maxY = (maxOf(yearly)||1) * 1.12;
+    const lbls = yearly.map((_,i)=> (i+1)).filter((_,i)=> i%step===0 || i===yearly.length-1).map(v=>v+"y");
+    drawAxes(w,h,pad,maxY,lbls);
+    const plotW = w-pad.l-pad.r;
+    const bw = Math.max(2, Math.min(26, plotW/yearly.length * 0.7));
+    yearly.forEach((v,i)=>{
+      const x = pad.l + plotW*(i/(yearly.length-1)) - bw/2;
+      const bh = (h-pad.t-pad.b) * (v/maxY);
+      const g = ctx.createLinearGradient(0,(h-pad.b)-bh,0,h-pad.b);
+      g.addColorStop(0,COLORS.interest);
+      g.addColorStop(1,COLORS.interest+"66");
+      ctx.fillStyle = g;
+      ctx.fillRect(x,(h-pad.b)-bh,bw,bh);
+    });
+    legend([{c:COLORS.interest,t:"Interest earned that year (notice it grows!)"}]);
+  }
+}
+
+/* ============ Events ============ */
+Object.values(els).forEach(el => el.addEventListener("input", render));
+document.querySelectorAll("#viewbar button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll("#viewbar button").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    currentView = btn.dataset.view;
+    render();
+  });
+});
+window.addEventListener("resize", render);
+
+/* ============ Quiz ============ */
+const QUESTIONS = [
+  {
+    q:"What makes compound interest different from simple interest?",
+    opts:[
+      "It pays interest on your interest, not just your principal",
+      "It only works with bank accounts",
+      "It pays a higher rate by law",
+      "It never changes over time"
+    ],
+    correct:0,
+    why:"Compound interest reinvests earnings, so you earn interest on your interest — that's the snowball effect."
+  },
+  {
+    q:"You invest $1,000 at 100% annual interest, compounded yearly, for 2 years. What do you end with?",
+    opts:["$2,000","$3,000","$4,000","$2,500"],
+    correct:2,
+    why:"Year 1: $1,000 → $2,000. Year 2: $2,000 → $4,000. Doubling each year compounds quickly."
+  },
+  {
+    q:"Which factor usually has the BIGGEST impact on final wealth?",
+    opts:["How often it compounds (daily vs yearly)","The length of time invested","The color of your bank card","Whether it's a weekday"],
+    correct:1,
+    why:"Time is the most powerful lever. Starting early beats almost everything else because compounding builds on itself."
+  },
+  {
+    q:"Going from annual to daily compounding (same rate & time) will…",
+    opts:["Roughly double your money","Make a huge difference","Make only a small difference","Lose you money"],
+    correct:2,
+    why:"More frequent compounding helps a little, but the effect is small compared to rate and time."
+  },
+  {
+    q:"The 'Rule of 72' estimates how long money takes to double. At 8% interest, that's about…",
+    opts:["72 years","9 years","3 years","36 years"],
+    correct:1,
+    why:"72 ÷ 8 = 9. The Rule of 72 says divide 72 by the rate to estimate doubling time."
+  }
+];
+
+const quizEl = document.getElementById("quiz");
+let answered = {};
+function buildQuiz(){
+  quizEl.innerHTML = QUESTIONS.map((item,i)=>`
+    <div class="q" data-i="${i}">
+      <div class="qtext"><span class="qnum">Q${i+1}.</span> ${item.q}</div>
+      <div class="opts">
+        ${item.opts.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join("")}
+      </div>
+      <div class="explain" id="why-${i}">💡 ${item.why}</div>
+    </div>
+  `).join("") + `
+    <div class="quiz-actions">
+      <button class="btn" id="resetQuiz">Reset quiz</button>
+      <span class="score" id="score"></span>
+    </div>`;
+
+  quizEl.querySelectorAll(".opt").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const qi = +btn.dataset.q, oi = +btn.dataset.o;
+      if (answered[qi]!==undefined) return;
+      answered[qi] = oi;
+      const correct = QUESTIONS[qi].correct;
+      const optBtns = quizEl.querySelectorAll(`.opt[data-q="${qi}"]`);
+      optBtns.forEach(b=>{
+        b.disabled = true;
+        const bo = +b.dataset.o;
+        if (bo===correct) b.classList.add("correct");
+        else if (bo===oi) b.classList.add("wrong");
+      });
+      document.getElementById("why-"+qi).classList.add("show");
+      updateScore();
+    });
+  });
+  document.getElementById("resetQuiz").addEventListener("click",()=>{
+    answered = {};
+    buildQuiz();
+  });
+  updateScore();
+}
+function updateScore(){
+  const done = Object.keys(answered).length;
+  let right = 0;
+  for (const k in answered) if (answered[k]===QUESTIONS[k].correct) right++;
+  const el = document.getElementById("score");
+  if (done===0){ el.textContent=""; return; }
+  let msg = `Score: ${right} / ${QUESTIONS.length}`;
+  if (done===QUESTIONS.length){
+    if (right===QUESTIONS.length) msg += " — 🏆 Compounding master!";
+    else if (right>=3) msg += " — 👍 Nicely done!";
+    else msg += " — 📚 Review and try again!";
+  }
+  el.textContent = msg;
+}
+
+/* ============ Init ============ */
+buildQuiz();
+render();
+</script>
+</body>
+</html>
