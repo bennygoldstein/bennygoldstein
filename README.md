@@ -10,6 +10,7 @@
 [![Research](https://img.shields.io/badge/Research_papers-134e4a?style=for-the-badge&logo=readthedocs&logoColor=white)](https://bennylabs.org/research/)
 [![AI Achievements](https://img.shields.io/badge/AI_Achievements-ca8a04?style=for-the-badge&logo=trophy&logoColor=white)](https://bennylabs.org/prizes/)
 [![Hugging Face](https://img.shields.io/badge/Hugging_Face-ffcc4d?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/bennylabs)
+[![Google Scholar](https://img.shields.io/badge/Google_Scholar-4285f4?style=for-the-badge&logo=googlescholar&logoColor=white)](https://scholar.google.com/citations?user=Qq1ZZvAAAAAJ)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/bennygold)
 
 </div>
