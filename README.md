@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://bennylabs.org"><img src="https://bennylabs.org/assets/logo.jpg" width="140" alt="Benny Labs Foundation"></a>
+<a href="https://bennylabs.org"><img src="banner.jpg" width="100%" alt="Benny Labs Foundation: friendly robots in a lab. Less work, same answer. Beat the record. Open research."></a>
 
 # Benny Labs Foundation
 
