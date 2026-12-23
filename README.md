@@ -1,14 +1,13 @@
 <div align="center">
 
-<a href="https://bennylabs.org"><img src="banner.jpg" width="100%" alt="Benny Labs Foundation: friendly robots in a lab. Less work, same answer. Beat the record. Open research."></a>
+<a href="https://bennylabs.org"><img src="banner.jpg" width="100%" alt="Benny Labs Foundation: friendly robots in a lab. Less work, same answer. Open research."></a>
 
 # Benny Labs Foundation
 
-**A New York nonprofit AI lab. We make AI do less work for the same answer, publish open research and run open AI challenges.**
+**A New York nonprofit AI lab. We make AI do less work for the same answer, and publish open research.**
 
 [![Website](https://img.shields.io/badge/bennylabs.org-0f766e?style=for-the-badge&logo=googlechrome&logoColor=white)](https://bennylabs.org)
 [![Research](https://img.shields.io/badge/Research_papers-134e4a?style=for-the-badge&logo=readthedocs&logoColor=white)](https://bennylabs.org/research/)
-[![AI Achievements](https://img.shields.io/badge/AI_Achievements-ca8a04?style=for-the-badge&logo=trophy&logoColor=white)](https://bennylabs.org/prizes/)
 [![Hugging Face](https://img.shields.io/badge/Hugging_Face-ffcc4d?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/bennylabs)
 [![Google Scholar](https://img.shields.io/badge/Google_Scholar-4285f4?style=for-the-badge&logo=googlescholar&logoColor=white)](https://scholar.google.com/citations?user=Qq1ZZvAAAAAJ)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/bennygold)
@@ -17,25 +16,23 @@
 
 ---
 
-## 🏆 AI Achievements: open challenges, anyone can beat the record
-
-No entry fee. The reward is the record and your name on the leaderboard. Your method can stay private.
+## 🧪 Measured results, each with its own paper
 
 <table>
 <tr>
-<td width="33%" align="center"><a href="https://bennylabs.org/prizes/tiny-brain/"><img src="https://bennylabs.org/assets/prizes/tiny-brain-card.webp" width="100%" alt="Tiny Brain"></a><br><b><a href="https://bennylabs.org/prizes/tiny-brain/">Tiny Brain</a></b><br><sub>The smallest AI that still passes school, offline.</sub></td>
-<td width="33%" align="center"><a href="https://bennylabs.org/prizes/growing-brain/"><img src="https://bennylabs.org/assets/prizes/grows-brain-card.webp" width="100%" alt="Growing Brain"></a><br><b><a href="https://bennylabs.org/prizes/growing-brain/">Growing Brain</a></b><br><sub>Start from a 100 KB seed and grow only where needed.</sub></td>
-<td width="33%" align="center"><a href="https://bennylabs.org/prizes/fastest-brain/"><img src="https://bennylabs.org/assets/prizes/fastest-brain-card.webp" width="100%" alt="Fastest Brain"></a><br><b><a href="https://bennylabs.org/prizes/fastest-brain/">Fastest Brain</a></b><br><sub>Pass school as fast as possible on 8 CPU cores.</sub></td>
+<td width="33%" align="center"><a href="https://bennylabs.org/tiny-brain/paper/"><img src="https://bennylabs.org/assets/prizes/tiny-brain-card.webp" width="100%" alt="Tiny Brain"></a><br><b><a href="https://bennylabs.org/tiny-brain/paper/">Tiny Brain</a></b><br><sub>The smallest AI that still passes school, offline.</sub></td>
+<td width="33%" align="center"><a href="https://bennylabs.org/grow-shrink-check/paper/"><img src="https://bennylabs.org/assets/prizes/grows-brain-card.webp" width="100%" alt="Growing Brain"></a><br><b><a href="https://bennylabs.org/grow-shrink-check/paper/">Grow, Shrink, Check</a></b><br><sub>Start from a 100 KB seed and grow only where needed.</sub></td>
+<td width="33%" align="center"><a href="https://bennylabs.org/fastest-brain/paper/"><img src="https://bennylabs.org/assets/prizes/fastest-brain-card.webp" width="100%" alt="Fastest Brain"></a><br><b><a href="https://bennylabs.org/fastest-brain/paper/">Fastest Brain</a></b><br><sub>Pass school as fast as possible on 8 CPU cores.</sub></td>
 </tr>
 <tr>
-<td align="center"><a href="https://bennylabs.org/prizes/short-road/"><img src="https://bennylabs.org/assets/prizes/short-road-card.webp" width="100%" alt="Short Road"></a><br><b><a href="https://bennylabs.org/prizes/short-road/">Short Road</a></b><br><sub>Right answers with the fewest thinking tokens.</sub></td>
-<td align="center"><a href="https://bennylabs.org/prizes/memory-in-the-weights/"><img src="https://bennylabs.org/assets/prizes/never-forget-card.webp" width="100%" alt="Never Forget"></a><br><b><a href="https://bennylabs.org/prizes/memory-in-the-weights/">Never Forget</a></b><br><sub>Learn round after round and remember it all, in the weights.</sub></td>
-<td align="center"><a href="https://bennylabs.org/prizes/brain-splitting/"><img src="https://bennylabs.org/assets/prizes/brain-splitting-card.webp" width="100%" alt="Brain Splitting"></a><br><b><a href="https://bennylabs.org/prizes/brain-splitting/">Brain Splitting</a></b><br><sub>Split one brain across computers with the least talk.</sub></td>
+<td align="center"><a href="https://bennylabs.org/short-road/paper/"><img src="https://bennylabs.org/assets/prizes/short-road-card.webp" width="100%" alt="Short Road"></a><br><b><a href="https://bennylabs.org/short-road/paper/">Short Road</a></b><br><sub>Right answers with the fewest thinking tokens.</sub></td>
+<td align="center"><a href="https://bennylabs.org/never-forget/paper/"><img src="https://bennylabs.org/assets/prizes/never-forget-card.webp" width="100%" alt="Never Forget"></a><br><b><a href="https://bennylabs.org/never-forget/paper/">Never Forget</a></b><br><sub>Learn round after round and remember it all, in the weights.</sub></td>
+<td align="center"><a href="https://bennylabs.org/brain-splitting/paper/"><img src="https://bennylabs.org/assets/prizes/brain-splitting-card.webp" width="100%" alt="Brain Splitting"></a><br><b><a href="https://bennylabs.org/brain-splitting/paper/">Brain Splitting</a></b><br><sub>Split one brain across computers with the least talk.</sub></td>
 </tr>
 <tr>
-<td align="center"><a href="https://bennylabs.org/prizes/self-teacher/"><img src="https://bennylabs.org/assets/prizes/self-teacher-card.webp" width="100%" alt="Self-Teacher"></a><br><b><a href="https://bennylabs.org/prizes/self-teacher/">Self-Teacher</a></b><br><sub>An AI that writes its own practice and gets smarter.</sub></td>
-<td align="center"><a href="https://bennylabs.org/prizes/long-memory/"><img src="https://bennylabs.org/assets/prizes/long-memory-card.webp" width="100%" alt="Long Memory"></a><br><b><a href="https://bennylabs.org/prizes/long-memory/">Long Memory</a></b><br><sub>Read a million words on a laptop, link far facts.</sub></td>
-<td align="center"><a href="https://bennylabs.org/prizes/learn-from-hurt/"><img src="https://bennylabs.org/assets/prizes/learn-from-hurt-card.webp" width="100%" alt="Learn from Hurt"></a><br><b><a href="https://bennylabs.org/prizes/learn-from-hurt/">Learn from Hurt</a></b><br><sub>Learn a new world with as few hurts as possible.</sub></td>
+<td align="center"><a href="https://bennylabs.org/yes-and-no/paper/"><img src="https://bennylabs.org/assets/prizes/self-teacher-card.webp" width="100%" alt="Self-Teacher"></a><br><b><a href="https://bennylabs.org/yes-and-no/paper/">Self-Taught AI</a></b><br><sub>An AI that writes its own practice and gets smarter.</sub></td>
+<td align="center"><a href="https://bennylabs.org/long-memory/paper/"><img src="https://bennylabs.org/assets/prizes/long-memory-card.webp" width="100%" alt="Long Memory"></a><br><b><a href="https://bennylabs.org/long-memory/paper/">Long Memory</a></b><br><sub>Read a million words on a laptop, link far facts.</sub></td>
+<td align="center"><a href="https://bennylabs.org/learn-from-hurt/paper/"><img src="https://bennylabs.org/assets/prizes/learn-from-hurt-card.webp" width="100%" alt="Learn from Hurt"></a><br><b><a href="https://bennylabs.org/learn-from-hurt/paper/">Learn from Hurt</a></b><br><sub>Learn a new world with as few hurts as possible.</sub></td>
 </tr>
 </table>
 
@@ -60,4 +57,4 @@ Working papers with their numbers and limits written out. Each has a free PDF an
 
 ---
 
-<div align="center"><sub>Ideas, entries and replications are welcome. Open an issue on any repo, or write through <a href="https://bennylabs.org">bennylabs.org</a>.</sub></div>
+<div align="center"><sub>Ideas, questions and replications are welcome. Open an issue on any repo, or write through <a href="https://bennylabs.org">bennylabs.org</a>.</sub></div>
